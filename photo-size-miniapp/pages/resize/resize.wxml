@@ -1,0 +1,121 @@
+<view class="page resize-page">
+  <view class="hero">
+    <view class="hero-title">修改尺寸</view>
+    <view class="hero-subtitle">按像素或常用模板调整图片尺寸，本地生成新图片。</view>
+  </view>
+
+  <view wx:if="{{!sourcePath}}" class="section card empty-card" bindtap="chooseImage">
+    <view class="empty-title">选择一张图片</view>
+    <view class="empty-desc">从相册选择需要修改尺寸的照片，生成 JPG 后可保存到相册。</view>
+    <view class="secondary-button empty-button">选择图片</view>
+  </view>
+
+  <view wx:else class="section card image-card">
+    <image class="preview-image" src="{{sourcePath}}" mode="aspectFit"></image>
+    <view class="image-meta">
+      <view>
+        <view class="meta-label">原图尺寸</view>
+        <view class="meta-value">{{originalDimensionsText}}</view>
+      </view>
+      <view>
+        <view class="meta-label">原图大小</view>
+        <view class="meta-value">{{originalSizeText}}</view>
+      </view>
+    </view>
+    <button
+      class="secondary-button change-button"
+      disabled="{{processing}}"
+      bindtap="chooseImage"
+    >
+      重新选择
+    </button>
+  </view>
+
+  <view class="section card template-card">
+    <view class="section-title">常用尺寸模板</view>
+    <view class="template-grid">
+      <view
+        wx:for="{{templates}}"
+        wx:key="id"
+        class="template-option {{selectedTemplateId === item.id ? 'template-option-active' : ''}}"
+        data-id="{{item.id}}"
+        bindtap="selectTemplate"
+      >
+        <view class="template-name">{{item.name}}</view>
+        <view class="template-size">{{item.width}} x {{item.height}}px</view>
+      </view>
+    </view>
+    <view class="note-text">这里只提供尺寸模板，不做人脸检测、审核、换装或订单服务。</view>
+  </view>
+
+  <view class="section card custom-card">
+    <view class="section-title">自定义尺寸</view>
+    <view class="input-grid">
+      <view class="input-field">
+        <text class="input-label">宽度</text>
+        <view class="input-row">
+          <input
+            class="size-input"
+            type="number"
+            value="{{targetWidth}}"
+            placeholder="宽"
+            disabled="{{processing}}"
+            bindinput="inputWidth"
+          />
+          <text class="input-unit">px</text>
+        </view>
+      </view>
+      <view class="input-field">
+        <text class="input-label">高度</text>
+        <view class="input-row">
+          <input
+            class="size-input"
+            type="number"
+            value="{{targetHeight}}"
+            placeholder="高"
+            disabled="{{processing}}"
+            bindinput="inputHeight"
+          />
+          <text class="input-unit">px</text>
+        </view>
+      </view>
+    </view>
+    <view class="switch-row">
+      <view>
+        <view class="switch-title">保持比例</view>
+        <view class="switch-desc">按原图宽高比例联动输入尺寸</view>
+      </view>
+      <switch checked="{{keepRatio}}" disabled="{{processing}}" bindchange="toggleKeepRatio"></switch>
+    </view>
+    <view class="warning-text">关闭保持比例可能导致图片变形。请按目标系统要求选择尺寸。</view>
+  </view>
+
+  <button
+    class="primary-button action-button"
+    disabled="{{!sourcePath || processing}}"
+    loading="{{processing}}"
+    bindtap="resizeImage"
+  >
+    {{processing ? '正在生成' : '生成图片'}}
+  </button>
+
+  <view wx:if="{{resultPath}}" class="section card result-card">
+    <view class="section-title">生成结果</view>
+    <image class="preview-image result-preview" src="{{resultPath}}" mode="aspectFit"></image>
+    <view class="result-meta">
+      <view>
+        <view class="meta-label">结果尺寸</view>
+        <view class="meta-value">{{resultDimensionsText}}</view>
+      </view>
+      <view>
+        <view class="meta-label">结果大小</view>
+        <view class="meta-value">{{resultSizeText}}</view>
+      </view>
+    </view>
+    <button class="primary-button save-button" bindtap="saveResult">保存到相册</button>
+  </view>
+
+  <view class="section ad-slot"></view>
+
+  <canvas type="2d" id="resizeCanvas" class="work-canvas"></canvas>
+</view>

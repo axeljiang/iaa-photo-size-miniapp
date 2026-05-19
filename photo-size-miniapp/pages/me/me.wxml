@@ -1,0 +1,27 @@
+<view class="page me-page">
+  <view class="hero">
+    <view class="hero-title">我的</view>
+    <view class="hero-subtitle">使用帮助、隐私说明和本地记录清理。</view>
+  </view>
+
+  <view class="section card privacy-card">
+    <view class="card-title">隐私说明</view>
+    <view class="tiny muted">图片优先在本地处理，不登录，不采集手机号，不主动上传照片。请在处理完成后及时保存结果。</view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">使用帮助</view>
+    <view class="faq-card card" wx:for="{{faqItems}}" wx:key="question">
+      <view class="faq-question">{{item.question}}</view>
+      <view class="tiny muted">{{item.answer}}</view>
+    </view>
+  </view>
+
+  <view class="section card action-list">
+    <button open-type="feedback" class="plain-action">意见反馈</button>
+    <button open-type="share" class="plain-action">分享小程序</button>
+    <button class="plain-action" bindtap="clearCache">清理本地记录</button>
+  </view>
+
+  <view class="version tiny muted">版本 0.1.0</view>
+</view>

@@ -1,0 +1,105 @@
+<view class="page compress-page">
+  <view class="hero">
+    <view class="hero-title">压缩图片</view>
+    <view class="hero-subtitle">压缩到指定大小，图片只在本地处理，不登录，不上传。</view>
+  </view>
+
+  <view wx:if="{{!sourcePath}}" class="section card empty-card" bindtap="chooseImage">
+    <view class="empty-title">选择一张图片</view>
+    <view class="empty-desc">从相册选择需要压缩的照片，生成 JPG 后可保存到相册。</view>
+    <view class="secondary-button empty-button">选择图片</view>
+  </view>
+
+  <view wx:else class="section card image-card">
+    <image class="preview-image" src="{{sourcePath}}" mode="aspectFit"></image>
+    <view class="image-meta">
+      <view>
+        <view class="meta-label">原图大小</view>
+        <view class="meta-value">{{originalSizeText}}</view>
+      </view>
+      <view>
+        <view class="meta-label">图片尺寸</view>
+        <view class="meta-value">{{dimensionsText}}</view>
+      </view>
+    </view>
+    <button
+      class="secondary-button change-button"
+      disabled="{{processing}}"
+      bindtap="chooseImage"
+    >
+      重新选择
+    </button>
+  </view>
+
+  <view class="section card target-card">
+    <view class="section-title">压缩到指定大小</view>
+    <view class="target-grid">
+      <view
+        wx:for="{{targets}}"
+        wx:key="kb"
+        class="target-option {{targetKb === item.kb && !customKb ? 'target-option-active' : ''}}"
+        data-kb="{{item.kb}}"
+        bindtap="selectTarget"
+      >
+        {{item.label}}
+      </view>
+    </view>
+    <view class="custom-row">
+      <text class="custom-label">自定义</text>
+      <input
+        class="custom-input"
+        type="number"
+        value="{{customKb}}"
+        placeholder="10-5120"
+        disabled="{{processing}}"
+        bindinput="inputCustomKb"
+        bindblur="commitCustomKb"
+      />
+      <text class="custom-unit">KB</text>
+    </view>
+    <view class="hint-text">目标越小，图片清晰度可能越低；PNG 透明区域导出 JPG 后可能变成白色背景。</view>
+  </view>
+
+  <button
+    class="primary-button action-button"
+    disabled="{{!sourcePath || processing}}"
+    loading="{{processing}}"
+    bindtap="compressImage"
+  >
+    {{processing ? '正在压缩' : '开始压缩'}}
+  </button>
+
+  <view wx:if="{{resultPath}}" class="section card result-card">
+    <view class="section-title">压缩结果</view>
+    <image class="preview-image result-preview" src="{{resultPath}}" mode="aspectFit"></image>
+    <view class="result-meta">
+      <view>
+        <view class="meta-label">结果大小</view>
+        <view class="meta-value">{{resultSizeText}}</view>
+      </view>
+      <view>
+        <view class="meta-label">导出质量</view>
+        <view class="meta-value">{{resultQualityText}}</view>
+      </view>
+    </view>
+    <view wx:if="{{resultTargetText}}" class="result-target">目标大小：{{resultTargetText}}</view>
+    <view wx:if="{{resultNoticeText}}" class="result-notice">{{resultNoticeText}}</view>
+    <button class="primary-button save-button" bindtap="saveResult">保存到相册</button>
+  </view>
+
+  <view class="section card faq-card">
+    <view class="section-title">常见问题</view>
+    <view class="faq-item">
+      <view class="faq-question">照片怎么改KB？</view>
+      <view class="faq-answer">选择图片后设置目标大小，点击开始压缩即可生成新的本地图片。</view>
+    </view>
+    <view class="faq-item">
+      <view class="faq-question">图片会离开本机吗？</view>
+      <view class="faq-answer">不会。当前版本在本机通过画布处理，不需要登录，也不采集手机号。</view>
+    </view>
+  </view>
+
+  <view class="section ad-slot"></view>
+
+  <canvas type="2d" id="compressCanvas" class="work-canvas"></canvas>
+</view>

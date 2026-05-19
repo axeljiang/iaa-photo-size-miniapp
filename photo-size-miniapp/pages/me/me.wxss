@@ -1,0 +1,74 @@
+.me-page {
+  box-sizing: border-box;
+}
+
+.hero {
+  padding: 36rpx 4rpx 12rpx;
+}
+
+.hero-title {
+  color: #151922;
+  font-size: 46rpx;
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+.hero-subtitle {
+  margin-top: 14rpx;
+  color: #4b5563;
+  font-size: 28rpx;
+  line-height: 1.55;
+}
+
+.privacy-card,
+.faq-card,
+.action-list {
+  padding: 28rpx;
+  box-sizing: border-box;
+}
+
+.card-title,
+.section-title {
+  margin-bottom: 16rpx;
+  color: #151922;
+  font-size: 32rpx;
+  line-height: 1.35;
+  font-weight: 700;
+}
+
+.faq-card {
+  margin-bottom: 16rpx;
+}
+
+.faq-question {
+  margin-bottom: 10rpx;
+  color: #151922;
+  font-size: 28rpx;
+  line-height: 1.4;
+  font-weight: 700;
+}
+
+.plain-action {
+  height: 88rpx;
+  line-height: 88rpx;
+  padding: 0;
+  background: transparent;
+  color: #151922;
+  text-align: left;
+  font-size: 30rpx;
+  border-bottom: 1rpx solid #eef2f7;
+  border-radius: 0;
+}
+
+.plain-action::after {
+  border: 0;
+}
+
+.plain-action:last-child {
+  border-bottom: 0;
+}
+
+.version {
+  margin-top: 28rpx;
+  text-align: center;
+}

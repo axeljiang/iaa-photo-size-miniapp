@@ -1,0 +1,59 @@
+<view class="page pdf-page">
+  <view class="hero">
+    <view class="hero-title">图片转PDF</view>
+    <view class="hero-subtitle">把多张图片按顺序合成一个 PDF，本地生成文件。</view>
+  </view>
+
+  <view class="section card intro-card">
+    <view class="intro-title">多图合成PDF</view>
+    <view class="tiny muted">v0.1 仅支持图片合成 PDF，不做 PDF 编辑、PDF 转 Word、OCR 或扫描。</view>
+    <view class="tiny muted intro-note">本地生成文件，不登录，不采集手机号，不上传服务器。</view>
+  </view>
+
+  <button
+    class="primary-button action-button"
+    disabled="{{isWorking || images.length >= 9}}"
+    bindtap="chooseImages"
+  >
+    {{images.length ? '继续添加图片' : '选择图片'}}
+  </button>
+
+  <view wx:if="{{images.length}}" class="section image-list">
+    <view class="image-item card" wx:for="{{images}}" wx:key="id">
+      <image class="thumb" src="{{item.path}}" mode="aspectFill"></image>
+      <view class="image-meta">
+        <view class="image-title">第 {{index + 1}} 张</view>
+        <view class="tiny muted">{{item.width}} x {{item.height}}px</view>
+      </view>
+      <view class="image-actions">
+        <button size="mini" disabled="{{isWorking || index === 0}}" data-index="{{index}}" bindtap="moveUp">上移</button>
+        <button size="mini" disabled="{{isWorking || index === images.length - 1}}" data-index="{{index}}" bindtap="moveDown">下移</button>
+        <button size="mini" disabled="{{isWorking}}" data-index="{{index}}" bindtap="removeImage">删除</button>
+      </view>
+    </view>
+  </view>
+
+  <view wx:else class="section card empty-card">
+    <view class="empty-title">最多选择 9 张图片</view>
+    <view class="tiny muted">图片顺序就是 PDF 页顺序，生成前可上移、下移或删除。</view>
+  </view>
+
+  <button
+    class="primary-button action-button"
+    disabled="{{!images.length || isWorking}}"
+    loading="{{isWorking}}"
+    bindtap="generatePdf"
+  >
+    {{isWorking ? '正在生成' : '生成PDF'}}
+  </button>
+
+  <view wx:if="{{pdfPath}}" class="section card result-card">
+    <view class="result-title">PDF 已生成</view>
+    <view class="result-name">{{pdfName}}</view>
+    <view class="tiny muted">{{pdfSizeText}}</view>
+    <button class="secondary-button result-button" bindtap="openPdf">预览PDF</button>
+  </view>
+
+  <view class="section ad-slot"></view>
+  <canvas class="work-canvas" type="2d" id="pdfCanvas"></canvas>
+</view>

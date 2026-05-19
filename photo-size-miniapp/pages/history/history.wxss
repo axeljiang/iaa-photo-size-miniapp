@@ -1,0 +1,80 @@
+.history-page {
+  box-sizing: border-box;
+}
+
+.history-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20rpx;
+  padding: 36rpx 4rpx 12rpx;
+}
+
+.history-title {
+  color: #151922;
+  font-size: 46rpx;
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+.history-subtitle {
+  margin-top: 12rpx;
+}
+
+.clear-button {
+  flex: 0 0 auto;
+  margin-top: 4rpx;
+}
+
+.empty-card {
+  margin-top: 28rpx;
+  padding: 46rpx 28rpx;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.empty-title {
+  margin-bottom: 12rpx;
+  color: #151922;
+  font-size: 34rpx;
+  line-height: 1.35;
+  font-weight: 700;
+}
+
+.record-list {
+  margin-top: 28rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.record-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18rpx;
+  min-height: 164rpx;
+  padding: 24rpx;
+  box-sizing: border-box;
+}
+
+.record-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.record-title {
+  margin-bottom: 8rpx;
+  color: #151922;
+  font-size: 30rpx;
+  line-height: 1.35;
+  font-weight: 700;
+  word-break: break-all;
+}
+
+.record-actions {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}

@@ -1,0 +1,85 @@
+.home {
+  box-sizing: border-box;
+}
+
+.hero {
+  padding: 36rpx 4rpx 12rpx;
+}
+
+.hero-title {
+  font-size: 48rpx;
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+.hero-subtitle {
+  margin-top: 16rpx;
+  max-width: 640rpx;
+  color: #4b5563;
+  font-size: 28rpx;
+  line-height: 1.55;
+}
+
+.privacy-line {
+  margin-top: 18rpx;
+  color: #15803d;
+  font-size: 24rpx;
+}
+
+.start-button {
+  margin-top: 28rpx;
+}
+
+.tool-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18rpx;
+}
+
+.tool-card {
+  padding: 28rpx;
+}
+
+.tool-title {
+  font-size: 34rpx;
+  font-weight: 700;
+}
+
+.tool-desc {
+  margin-top: 8rpx;
+  color: #6b7280;
+  font-size: 26rpx;
+}
+
+.section-title {
+  margin-bottom: 16rpx;
+  font-size: 32rpx;
+  font-weight: 700;
+}
+
+.template-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16rpx;
+}
+
+.template-card {
+  min-height: 132rpx;
+  padding: 22rpx;
+  box-sizing: border-box;
+}
+
+.template-name {
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.template-size {
+  margin-top: 10rpx;
+  color: #6b7280;
+  font-size: 24rpx;
+}
+
+.template-note {
+  margin-top: 16rpx;
+}

@@ -1,0 +1,31 @@
+<view class="page history-page">
+  <view class="history-head">
+    <view>
+      <view class="history-title">处理记录</view>
+      <view class="tiny muted history-subtitle">本地保留最近 10 条处理结果，不同步到云端。</view>
+    </view>
+    <button class="clear-button" size="mini" bindtap="clearAll" wx:if="{{records.length}}">清空</button>
+  </view>
+
+  <view wx:if="{{!records.length}}" class="card empty-card">
+    <view class="empty-title">暂无记录</view>
+    <view class="tiny muted">完成压缩、修改尺寸或图片转PDF后，会在本地生成记录。</view>
+  </view>
+
+  <view class="record-list" wx:else>
+    <view class="record-card card" wx:for="{{records}}" wx:key="id">
+      <view class="record-main">
+        <view class="record-title">{{item.title}}</view>
+        <view class="tiny muted">{{item.detailText}}</view>
+        <view class="tiny muted">{{item.sizeText}}</view>
+        <view class="tiny muted">{{item.timeText}}</view>
+      </view>
+      <view class="record-actions">
+        <button size="mini" data-path="{{item.resultPath}}" data-type="{{item.type}}" bindtap="openRecord">打开</button>
+        <button size="mini" data-id="{{item.id}}" bindtap="deleteOne">删除</button>
+      </view>
+    </view>
+  </view>
+
+  <view class="section ad-slot"></view>
+</view>

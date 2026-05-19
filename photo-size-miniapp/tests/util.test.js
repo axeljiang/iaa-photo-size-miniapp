@@ -1,0 +1,16 @@
+const assert = require('assert')
+const { formatBytes, formatDateTime, clampNumber, buildId } = require('../utils/util')
+
+assert.strictEqual(formatBytes(0), '0KB')
+assert.strictEqual(formatBytes(1024), '1KB')
+assert.strictEqual(formatBytes(1536), '1.5KB')
+assert.strictEqual(formatBytes(1048576), '1MB')
+assert.strictEqual(formatBytes(NaN), '0KB')
+assert.strictEqual(formatBytes(Infinity), '0KB')
+assert.strictEqual(clampNumber(3, 10, 20), 10)
+assert.strictEqual(clampNumber(30, 10, 20), 20)
+assert.strictEqual(clampNumber(15, 10, 20), 15)
+assert.strictEqual(formatDateTime(new Date(2026, 4, 18, 12, 3, 4)), '2026/05/18 12:03')
+assert.ok(buildId('compress').startsWith('compress_'))
+
+console.log('util tests passed')

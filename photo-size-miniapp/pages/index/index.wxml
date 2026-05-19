@@ -1,0 +1,41 @@
+<view class="page home">
+  <view class="hero">
+    <view class="hero-title">照片改大小</view>
+    <view class="hero-subtitle">报名、求职、考试上传前，快速压缩图片、修改尺寸、多图合成PDF</view>
+    <view class="privacy-line">优先本地处理，不登录，不采集手机号</view>
+  </view>
+
+  <button class="primary-button start-button" bindtap="chooseTool">选择处理方式</button>
+
+  <view class="section tool-grid">
+    <view
+      class="tool-card card"
+      wx:for="{{tools}}"
+      wx:key="id"
+      data-url="{{item.url}}"
+      bindtap="goTool"
+    >
+      <view class="tool-title">{{item.title}}</view>
+      <view class="tool-desc">{{item.desc}}</view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">常用尺寸模板</view>
+    <view class="template-grid">
+      <view
+        class="template-card card"
+        wx:for="{{templates}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="useTemplate"
+      >
+        <view class="template-name">{{item.name}}</view>
+        <view class="template-size">{{item.width}}x{{item.height}}px</view>
+      </view>
+    </view>
+    <view class="tiny muted template-note">仅作为修改尺寸模板，不提供证件照审核、换装、冲印或订单服务。</view>
+  </view>
+
+  <view class="section ad-slot"></view>
+</view>
